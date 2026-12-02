@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DTCAS – Diversity Technique Comparison &amp; Analysis System</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/dtcas-logo.svg" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <link rel="stylesheet" href="./css/simulator.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+  <!-- Bundled offline-capable libraries -->
+  <script src="./assets/vendor/chart.umd.min.js"></script>
+  <script src="./assets/vendor/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <img src="./assets/icons/dtcas-logo.svg" alt="DTCAS Logo" />
+        <div>
+          <div class="brand-title">DTCAS</div>
+          <div class="brand-sub">Wireless Diversity Lab</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-section="dashboard" data-label="Dashboard">
+          <span class="nav-icon">📊</span><span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-section="theory" data-label="Introduction & Theory">
+          <span class="nav-icon">📘</span><span>Introduction</span>
+        </button>
+        <button class="nav-item" data-section="techniques" data-label="Diversity Techniques">
+          <span class="nav-icon">📡</span><span>Diversity Techniques</span>
+        </button>
+        <button class="nav-item" data-section="simulator" data-label="Signal Simulator">
+          <span class="nav-icon">⚡</span><span>Signal Simulator</span>
+        </button>
+        <button class="nav-item" data-section="comparison" data-label="Performance Comparison">
+          <span class="nav-icon">⚖️</span><span>Performance Comparison</span>
+        </button>
+        <button class="nav-item" data-section="analytics" data-label="Advanced Analytics">
+          <span class="nav-icon">📈</span><span>Analytics</span>
+        </button>
+        <button class="nav-item" data-section="applications" data-label="Real-World Applications">
+          <span class="nav-icon">🛰️</span><span>Applications</span>
+        </button>
+        <button class="nav-item" data-section="quiz" data-label="Quiz & Assessment">
+          <span class="nav-icon">🎓</span><span>Quiz &amp; Assessment</span>
+        </button>
+        <button class="nav-item" data-section="reports" data-label="Reports & Export">
+          <span class="nav-icon">📄</span><span>Reports</span>
+        </button>
+        <button class="nav-item" data-section="about" data-label="About Project">
+          <span class="nav-icon">ℹ️</span><span>About Project</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div><strong>DTCAS v1.0</strong> · Monte Carlo DSP</div>
+        <div>B.Tech Final Year Project</div>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Navigation -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle-btn" class="menu-toggle" aria-label="Toggle menu">☰</button>
+          <div>
+            <div id="topbar-page-title" class="topbar-heading">Dashboard</div>
+            <div class="topbar-subtitle">Interactive Simulation &amp; Performance Evaluation of Wireless Diversity</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input
+              id="global-search-input"
+              class="search-input"
+              type="search"
+              placeholder="Search theory, MRC, Alamouti..."
+              aria-label="Global search"
+            />
+            <div id="search-results-dropdown" class="search-results-dropdown"></div>
+          </div>
+          <button id="theme-toggle-btn" class="btn btn-sm" title="Toggle Dark/Light Theme">☀️ Light</button>
+          <button id="open-prefs-btn" class="btn btn-sm" title="Simulation Preferences">⚙️ Prefs</button>
+        </div>
+      </header>
+
+      <!-- Dynamic Main Content -->
+      <main class="main-content">
+        <section id="section-dashboard" class="page-section active"></section>
+        <section id="section-theory" class="page-section"></section>
+        <section id="section-techniques" class="page-section"></section>
+        <section id="section-simulator" class="page-section"></section>
+        <section id="section-comparison" class="page-section"></section>
+        <section id="section-analytics" class="page-section"></section>
+        <section id="section-applications" class="page-section"></section>
+        <section id="section-quiz" class="page-section"></section>
+        <section id="section-reports" class="page-section"></section>
+        <section id="section-about" class="page-section"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Preferences Modal -->
+  <div id="prefs-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="prefs-modal-title">
+    <div class="modal-card">
+      <div class="panel-header">
+        <div>
+          <h3 id="prefs-modal-title" class="panel-title">User &amp; Simulation Preferences</h3>
+          <p class="panel-sub">Stored locally in your browser via LocalStorage</p>
+        </div>
+        <button id="close-prefs-btn" class="btn btn-sm">✕</button>
+      </div>
+      <form id="prefs-form" class="form-grid" style="grid-template-columns: 1fr;">
+        <div class="form-field">
+          <label class="form-label" for="pref-default-bits">Default Monte Carlo Bits per SNR Point</label>
+          <input id="pref-default-bits" class="form-control" type="number" min="1000" max="200000" step="1000" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="pref-outage-thresh">Outage SNR Threshold γ_th (dB)</label>
+          <input id="pref-outage-thresh" class="form-control" type="number" min="-5" max="25" step="0.5" />
+        </div>
+        <div class="form-field" style="flex-direction: row; align-items: center; gap: 10px;">
+          <input id="pref-deterministic-seed" type="checkbox" />
+          <label for="pref-deterministic-seed" style="font-size:0.86rem;">
+            Use deterministic PRNG seed for fair side-by-side technique comparisons
+          </label>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="pref-seed-value">PRNG Seed Value</label>
+          <input id="pref-seed-value" class="form-control" type="number" min="1" max="9999999" />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;">
+          <button type="submit" class="btn btn-primary">Save Preferences</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:420px;">
+      <h3 id="confirm-modal-title" class="panel-title">Confirm Action</h3>
+      <p id="confirm-modal-msg" style="color:var(--text-secondary); font-size:0.9rem; margin:12px 0 18px;"></p>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button id="confirm-cancel-btn" class="btn">Cancel</button>
+        <button id="confirm-ok-btn" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

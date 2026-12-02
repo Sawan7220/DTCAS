@@ -1,0 +1,10 @@
+{
+  "name": "dtcas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DTCAS - Diversity Technique Comparison & Analysis System",
+  "scripts": {
+    "test": "node --test tests/simulation.test.mjs"
+  }
+}
